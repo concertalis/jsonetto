@@ -31,12 +31,16 @@ source = { virtual = "." }
 [package.dev-dependencies]
 dev = [
     { name = "zensical" },
+    { name = "zensical-glossary" },
 ]
 
 [package.metadata]
 
 [package.metadata.requires-dev]
-dev = [{ name = "zensical", specifier = ">=0.0.51" }]
+dev = [
+    { name = "zensical", specifier = ">=0.0.51" },
+    { name = "zensical-glossary", specifier = ">=1.2.1" },
+]
 
 [[package]]
 name = "markdown"
@@ -343,6 +347,18 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/82/74/d5308bff17270bb4bcc5e75e72a261f6a123c2330fd0b4c85dbc90949f6a/zensical-0.1.5-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:1645373b53c423519b24832c4b7d1bdbdc91c8cb2382b985d3f385f3adad2e8a", size = 9784538, upload-time = "2026-12-02T19:43:58.192Z" },
     { url = "https://files.pythonhosted.org/packages/a6/64/9cafb8dcb19d8d5a0768b85e83aabe33953306ff464d067254667047971d/zensical-0.1.5-cp311-abi3-win_amd64.whl", hash = "sha256:4fbb07bd34fa95d0f7ec5e013307618f6ba218676dccce60f16e3f466df25688", size = 9723778, upload-time = "2026-12-02T19:44:00.19Z" },
     { url = "https://files.pythonhosted.org/packages/9f/f2/7b32f3e9d4900a746899560c5c14973a539463f942c85725a4447b007c07/zensical-0.1.5-cp311-abi3-win_arm64.whl", hash = "sha256:b4fb2008e31b055cbfb072abac1ee5803ed421ab9d1841c73fdb6a9058818b37", size = 9096754, upload-time = "2026-12-02T19:44:02.229Z" },
+]
+
+[[package]]
+name = "zensical-glossary"
+version = "1.2.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "markdown" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/22/8b/255d1f4552f2e308611aa22db3f61fb83b0148b75c67cb92c2d207ff24b2/zensical_glossary-1.2.1.tar.gz", hash = "sha256:8e8817d23d35014997070d72dc0d697978518e4574668827e634638733fbaee5", size = 31065, upload-time = "2026-08-12T23:03:25.851Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f7/22/902eccdaa015e0a98e51e3222c30c458b182e3302e6e1ad37b7f301158c1/zensical_glossary-1.2.1-py3-none-any.whl", hash = "sha256:05e637767dd4def1c109140cf34c89600d8f6f68c60a88dafa6c174689ecfb3d", size = 18278, upload-time = "2026-08-12T23:03:24.045Z" },
 ]
 
 [[package]]

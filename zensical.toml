@@ -1,18 +1,23 @@
 [project]
 site_name = "Jsonetto"
-site_description = "Documentation for Jsonetto."
+site_description = "Ordered JSON objects and typed documents for Go, with member order, unknown members and number lexemes preserved."
+site_url = "https://concertalis.github.io/jsonetto/"
+repo_url = "https://github.com/concertalis/jsonetto"
+repo_name = "concertalis/jsonetto"
 nav = [
   { "Home" = "index.md" },
   { "Benchmarks" = "benchmarks.md" },
+  { "Glossary" = "glossary.md" },
   { "ADRs" = [
     { "0001 Public contract" = "adr/0001-public-contract.md" },
   ] },
-  { "Markdown guide" = "markdown.md" },
 ]
-extra_css = ["stylesheets/shiki.css"]
+extra_css = ["stylesheets/phillarmonic.css", "stylesheets/shiki.css"]
 extra_javascript = ["javascripts/shiki.mjs"]
 
 [project.theme]
+logo = "assets/phillarmonic-symbol.png"
+favicon = "assets/favicon.png"
 variant = "modern"
 language = "en"
 features = [
@@ -20,6 +25,33 @@ features = [
   "navigation.instant",
   "navigation.sections",
 ]
+
+[project.theme.font]
+text = "Inter"
+code = "JetBrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+
+[project.theme.palette.toggle]
+icon = "lucide/sun-moon"
+name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+
+[project.theme.palette.toggle]
+icon = "lucide/sun"
+name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+
+[project.theme.palette.toggle]
+icon = "lucide/moon"
+name = "Switch to system preference"
 
 [project.markdown_extensions.admonition]
 [project.markdown_extensions.attr_list]
@@ -49,3 +81,8 @@ custom_fences = [
 alternate_style = true
 [project.markdown_extensions.pymdownx.tasklist]
 custom_checkbox = true
+[project.markdown_extensions.zensical_glossary]
+glossary_file = "glossary.md"
+base_url = "https://concertalis.github.io/jsonetto/glossary/"
+heading_level = 2
+first_only = true
