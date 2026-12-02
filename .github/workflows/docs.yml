@@ -3,6 +3,13 @@ name: Jsonetto documentation
 on:
   push:
     branches: [master, main]
+  workflow_dispatch:
+
+# A newer push supersedes the deployment it replaces. Publishing an older tree
+# after a newer one would leave the site showing stale documentation.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

@@ -4,6 +4,12 @@ on:
   push:
   pull_request:
 
+# A newer commit supersedes the run it replaces, so one branch never has two
+# pipelines competing for the same runners and cache keys.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -14,11 +20,15 @@ env:
 
 jobs:
   verify:
+    # A draft pull request is still being written, so the full matrix waits
+    # until it is marked ready for review.
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     # One job per runner so a platform-specific problem surfaces as its own
     # result. macos-latest is arm64 and ubuntu-latest is amd64, so the matrix
-    # covers both architectures where they are supported.
+    # covers both architectures where they are supported. The first failure
+    # cancels the remaining runners, whose result cannot change the gate.
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
