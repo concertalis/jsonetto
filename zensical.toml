@@ -12,8 +12,11 @@ nav = [
     { "0001 Public contract" = "adr/0001-public-contract.md" },
   ] },
 ]
-extra_css = ["stylesheets/phillarmonic.css", "stylesheets/shiki.css"]
-extra_javascript = ["javascripts/shiki.mjs"]
+extra_css = ["stylesheets/phillarmonic.css", "stylesheets/shiki.css", "assets/components/mermaid-panzoom/styles.css"]
+extra_javascript = [
+  "javascripts/shiki.mjs",
+  { path = "assets/components/mermaid-panzoom/index.js", type = "module" },
+]
 
 [project.theme]
 logo = "assets/phillarmonic-symbol.png"
@@ -76,6 +79,7 @@ custom_fences = [
   { name = "toml", class = "language-toml", format = "pymdownx.superfences.fence_code_format" },
   { name = "markdown", class = "language-markdown", format = "pymdownx.superfences.fence_code_format" },
   { name = "text", class = "language-text", format = "pymdownx.superfences.fence_code_format" },
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]
 [project.markdown_extensions.pymdownx.tabbed]
 alternate_style = true

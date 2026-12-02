@@ -23,6 +23,22 @@ diffs JSON.
 - **Canonicalization, when asked.** `Canonicalize` implements RFC 8785 as its own
   operation, so canonical output does not cost the decoded document its order.
 
+## How a document moves through it
+
+```mermaid
+flowchart LR
+  In[JSON bytes] --> Decode[DecodeDocument]
+  Decode --> Doc[Document T]
+  Doc --> Edit[Edit the Go struct]
+  Edit --> Marshal[Marshal]
+  Marshal --> Out[JSON bytes with source order and lexemes kept]
+  Doc -.->|Canonicalize| Canon[RFC 8785 bytes]
+```
+
+Decoding keeps the source, editing works on the struct, and marshalling writes
+the document back without reordering what it did not change. Canonicalization is
+a separate read of the same document.
+
 ## Install
 
 ```bash
