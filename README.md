@@ -1,5 +1,7 @@
 # Jsonetto
 
+**Documentation:** <https://concertalis.github.io/jsonetto/> — guides, the public contract ADR and the API reference.
+
 Order-preserving JSON serialization, typed round-trip documents and optional lossless editing on top of encoding/json/v2.
 
 > **Status: v0.1.0.** The library is implemented and tested. The public API is
