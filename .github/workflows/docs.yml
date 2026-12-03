@@ -3,6 +3,13 @@ name: Jsonetto documentation
 on:
   push:
     branches: [master, main]
+    # The site is built from these files and nothing else, so a Go change must
+    # not redeploy a tree whose markdown did not move.
+    paths:
+      - 'docs/**'
+      - 'zensical.toml'
+      - 'pyproject.toml'
+      - 'uv.lock'
   workflow_dispatch:
 
 # A newer push supersedes the deployment it replaces. Publishing an older tree
