@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-03
 - **Deciders:** Phillarmonic Software
-- **Scope:** the lossless-editing surface added after v0.1.0
+- **Scope:** the lossless-editing surface released in v0.2.0
 - **Sources:** RFC 6901, RFC 6902, ecosystem specification §9
 
 ## Context

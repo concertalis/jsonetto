@@ -4,10 +4,10 @@
 
 Order-preserving JSON serialization, typed round-trip documents and optional lossless editing on top of encoding/json/v2.
 
-> **Status: v0.1.0 plus unreleased lossless editing.** The v0.1.0 public API is
-> the one ratified in [ADR 0001](docs/adr/0001-public-contract.md). RFC 6901
-> pointer resolution and RFC 6902 patch application are the lossless-editing
-> contract in [ADR 0002](docs/adr/0002-lossless-editing.md).
+> **Status: v0.2.0.** Ordered objects and typed documents follow the v0.1.0
+> contract in [ADR 0001](docs/adr/0001-public-contract.md). RFC 6901 pointer
+> resolution and RFC 6902 patch application are the lossless-editing addition
+> recorded in [ADR 0002](docs/adr/0002-lossless-editing.md).
 
 ## Module
 
@@ -96,7 +96,7 @@ run under `go test`:
 go test -run Example -v .
 ```
 
-## What v0.1.0 does and does not do
+## What Jsonetto does and does not do
 
 - **Does** preserve object representation: member order, spelling and number
   lexemes. That is not a semantic rule; RFC 8259 objects stay unordered.
