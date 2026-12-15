@@ -360,7 +360,9 @@ would break the `none` row in §2.
 
 v0.1.0 lands in M2 and publishes exactly the identifiers above. Lossless editing
 (RFC 6901 pointers and RFC 6902 patches, the M7 work) gets its own ADR before it
-adds a public identifier; it is not part of this contract. Within v0.1, additions
+adds a public identifier; it is not part of this contract. (Amended 2026-12-03:
+[ADR 0002](0002-lossless-editing.md) records that contract and adds JSON Pointer
+and the reserved JSON Patch surface.) Within v0.1, additions
 are minor versions. A removal, a renamed field, a changed signature or a changed
 error sentinel is a major version. The `cmd/jsonetto` flags are convenience and
 are documented when they exist; only the behaviour the CLI documentation states

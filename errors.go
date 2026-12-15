@@ -14,6 +14,8 @@ var (
 	ErrUnknownField       = errors.New("jsonetto: unknown field")
 	ErrInvalidPermutation = errors.New("jsonetto: invalid permutation")
 	ErrLimitExceeded      = errors.New("jsonetto: limit exceeded")
+	ErrNotFound           = errors.New("jsonetto: not found")
+	ErrTestFailed         = errors.New("jsonetto: test failed")
 )
 
 // Error names the operation, the offending field and the rule it broke.
@@ -70,4 +72,12 @@ func invalidPermutation(op, field, problem string) *Error {
 
 func limitExceeded(op, field, problem string) *Error {
 	return &Error{Op: op, Field: field, Problem: problem, Err: ErrLimitExceeded}
+}
+
+func notFound(op, field string) *Error {
+	return &Error{Op: op, Field: field, Problem: "not found", Err: ErrNotFound}
+}
+
+func testFailed(op, field string) *Error {
+	return &Error{Op: op, Field: field, Problem: "test failed", Err: ErrTestFailed}
 }
