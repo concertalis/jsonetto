@@ -4,9 +4,10 @@
 
 Order-preserving JSON serialization, typed round-trip documents and optional lossless editing on top of encoding/json/v2.
 
-> **Status: v0.1.0.** The library is implemented and tested. The public API is
-> the one ratified in [ADR 0001](docs/adr/0001-public-contract.md); lossless
-> editing is not part of v0.1.0.
+> **Status: v0.1.0 plus unreleased lossless editing.** The v0.1.0 public API is
+> the one ratified in [ADR 0001](docs/adr/0001-public-contract.md). RFC 6901
+> pointer resolution and RFC 6902 patch application are the lossless-editing
+> contract in [ADR 0002](docs/adr/0002-lossless-editing.md).
 
 ## Module
 
@@ -18,7 +19,8 @@ github.com/concertalis/jsonetto
 
 The snippets below are excerpts of [example_test.go](example_test.go), which holds
 the compilable, output-checked versions. They assume the root package is imported
-as `jsonetto` and `encoding/json/v2` as `json`.
+as `jsonetto`, `encoding/json/v2` as `json` and `encoding/json/jsontext` as
+`jsontext`.
 
 `Object` keeps member order, spelling and number lexemes. `Set` replaces a value
 in place and `InsertBefore` puts a new member beside an existing one:
@@ -67,6 +69,26 @@ out, err := jsonetto.Canonicalize([]byte(`{ "b" : 2, "a" : 1.0 }`))
 // {"a":1,"b":2}
 ```
 
+`ParsePointer` reads an RFC 6901 pointer, and `Pointer.Resolve` returns the exact
+bytes at that location without re-encoding the document:
+
+```go
+document := jsontext.Value(`{"servers":[{"host":"a.internal","weight":1.50}]}`)
+pointer, err := jsonetto.ParsePointer("/servers/0/weight")
+weight, err := pointer.Resolve(document)
+// weight is the source bytes of that member, lexeme intact: 1.50
+```
+
+`ApplyPatch` applies an RFC 6902 operation array and rewrites only the spans it
+touches, so the rest of the document keeps its exact bytes:
+
+```go
+document := jsontext.Value(`{ "name": "Concertalis", "tags": ["json"] }`)
+patch := jsontext.Value(`[{"op":"add","path":"/tags/-","value":"ordered"}]`)
+out, err := jsonetto.ApplyPatch(document, patch)
+// { "name": "Concertalis", "tags": ["json","ordered"] }
+```
+
 Complete, output-checked examples live in [example_test.go](example_test.go) and
 run under `go test`:
 
@@ -81,9 +103,10 @@ go test -run Example -v .
 - **Does** reconcile a typed value with the source it was decoded from. A field
   present in the source keeps its position, an added field is appended, a
   removed field is never resurrected.
-- **Does not** preserve formatting. Lossless editing — RFC 6901 pointers,
-  RFC 6902 patches and byte-identical no-op round trips — is later work behind
-  its own ADR.
+- **Does not** reformat the whole document. `Marshal` renders the typed value,
+  while `ApplyPatch` under [ADR 0002](docs/adr/0002-lossless-editing.md) rewrites
+  only the addressed span and keeps every other byte, including a patch with no
+  operations, which returns the input unchanged.
 - **Does not** add a dependency. The module imports only the standard library.
 
 ## Place in the ecosystem

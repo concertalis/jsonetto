@@ -22,6 +22,11 @@ diffs JSON.
   a custom permutation.
 - **Canonicalization, when asked.** `Canonicalize` implements RFC 8785 as its own
   operation, so canonical output does not cost the decoded document its order.
+- **Lossless editing.** `ParsePointer` reads an RFC 6901 pointer and
+  `Pointer.Resolve` returns the exact bytes at that location, keeping the source
+  spelling and number lexeme. `ApplyPatch` applies an RFC 6902 operation array
+  and rewrites only the spans it edits. Both are recorded in
+  [ADR 0002](adr/0002-lossless-editing.md).
 
 ## How a document moves through it
 

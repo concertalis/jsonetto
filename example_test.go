@@ -1,6 +1,7 @@
 package jsonetto_test
 
 import (
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"fmt"
 
@@ -105,4 +106,40 @@ func ExampleCanonicalize() {
 	// Output:
 	// {"a":1,"b":2}
 	// { "b" : 2, "a" : 1.0 }
+}
+
+// ExampleParsePointer shows RFC 6901 resolution: the pointer names one value and
+// Resolve returns its exact bytes, so the number lexeme survives.
+func ExampleParsePointer() {
+	document := jsontext.Value(`{"servers":[{"host":"a.internal","weight":1.50}]}`)
+
+	pointer, err := jsonetto.ParsePointer("/servers/0/weight")
+	if err != nil {
+		panic(err)
+	}
+	weight, err := pointer.Resolve(document)
+	if err != nil {
+		panic(err)
+	}
+
+	fmt.Println(pointer)
+	fmt.Println(string(weight))
+	// Output:
+	// /servers/0/weight
+	// 1.50
+}
+
+// ExampleApplyPatch shows an RFC 6902 patch that touches one array and leaves
+// every other byte of the document alone.
+func ExampleApplyPatch() {
+	document := jsontext.Value(`{ "name": "Concertalis", "tags": ["json"] }`)
+	patch := jsontext.Value(`[{"op":"add","path":"/tags/-","value":"ordered"}]`)
+
+	out, err := jsonetto.ApplyPatch(document, patch)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(string(out))
+	// Output:
+	// { "name": "Concertalis", "tags": ["json","ordered"] }
 }

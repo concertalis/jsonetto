@@ -6,6 +6,19 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- RFC 6901 JSON Pointer support: `ParsePointer`, `Pointer.String` and
+  `Pointer.Resolve`, which returns the exact bytes of the addressed value without
+  re-encoding it. `ErrNotFound` distinguishes a pointer that names no value from
+  a malformed pointer or document. The contract is recorded in
+  [ADR 0002](docs/adr/0002-lossless-editing.md).
+- RFC 6902 JSON Patch support: `ApplyPatch` applies `add`, `remove`, `replace`,
+  `move`, `copy` and `test` in order and treats the patch as one unit, so a
+  failed operation returns no document. Only the edited spans are rewritten, and
+  `test` compares numbers by value and objects without regard to member order.
+  `ErrTestFailed` reports a failed `test`.
+
 ## [0.1.0] - 2026-12-02
 
 ### Added
