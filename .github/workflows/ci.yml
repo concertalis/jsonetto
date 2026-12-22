@@ -101,7 +101,7 @@ jobs:
           echo "$RUNNER_TEMP/go-bin" >> "$GITHUB_PATH"
       - uses: actions/setup-go@v6
         with:
-          # go.mod declares go 1.27, so setup-go resolves the latest 1.27 patch.
+          # setup-go installs the patched toolchain that go.mod names.
           go-version-file: go.mod
           # Caching on the self-hosted runner would upload its owner's files.
           cache: ${{ runner.environment == 'github-hosted' }}

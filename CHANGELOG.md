@@ -6,6 +6,17 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-22
+
+### Fixed
+
+- Consumers can use any Go 1.27 release again. v0.2.0 set the minimum to 1.27.5
+  because of [GO-2026-7038](https://pkg.go.dev/vuln/GO-2026-7038), a denial of
+  service in the standard library's JSON decoding. The affected mode is off by
+  default in `encoding/json/v2`, and Jsonetto does not turn it on. Jsonetto's own
+  builds still use Go 1.27.5. Build your application with 1.27.5 or later,
+  especially if it decodes untrusted input with `encoding/json`.
+
 ## [0.2.0] - 2026-12-15
 
 ### Added
