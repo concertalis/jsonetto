@@ -27,6 +27,10 @@ diffs JSON.
   spelling and number lexeme. `ApplyPatch` applies an RFC 6902 operation array
   and rewrites only the spans it edits. Both are recorded in
   [ADR 0002](adr/0002-lossless-editing.md).
+- **JSONC editing.** `ApplyPatchJSONC` applies the same patches to a file with
+  comments and trailing commas, and keeps them. `StandardizeJSONC` turns such a
+  file into standard JSON for reading. The comment rules are in
+  [ADR 0003](adr/0003-jsonc-editing.md).
 
 ## How a document moves through it
 

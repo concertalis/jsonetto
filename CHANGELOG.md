@@ -4,7 +4,16 @@ All notable changes to Jsonetto are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres
 to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-27
+
+### Added
+
+- JSONC support for configuration files with comments and trailing commas.
+  `ApplyPatchJSONC` applies an RFC 6902 patch and keeps the comments, trailing
+  commas and layout outside the edited spans. `StandardizeJSONC` converts JSONC to
+  standard JSON of the same length, so offsets still match the source. The rules
+  for which comments an edit removes are in
+  [ADR 0003](docs/adr/0003-jsonc-editing.md).
 
 ## [0.2.1] - 2026-12-22
 

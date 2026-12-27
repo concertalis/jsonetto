@@ -35,6 +35,12 @@ The exact characters a number arrived as. Jsonetto keeps the lexeme rather than
 round-tripping through `float64`, so `1.0` stays `1.0` and a value beyond float
 precision is not silently changed.
 
+## JSONC
+
+JSON with `//` and `/* */` comments and trailing commas, as used by many editor
+configuration files. `StandardizeJSONC` converts it to standard JSON and
+`ApplyPatchJSONC` edits it in place.
+
 ## Conformance suite
 
 The `conformance` package of checks an adapter can import without depending on
