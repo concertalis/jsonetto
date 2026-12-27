@@ -4,10 +4,11 @@
 
 Order-preserving JSON serialization, typed round-trip documents and optional lossless editing on top of encoding/json/v2.
 
-> **Status: v0.2.1.** Ordered objects and typed documents follow the v0.1.0
+> **Status: v0.3.0.** Ordered objects and typed documents follow the v0.1.0
 > contract in [ADR 0001](docs/adr/0001-public-contract.md). RFC 6901 pointer
 > resolution and RFC 6902 patch application are the lossless-editing addition
-> recorded in [ADR 0002](docs/adr/0002-lossless-editing.md).
+> recorded in [ADR 0002](docs/adr/0002-lossless-editing.md), and
+> [ADR 0003](docs/adr/0003-jsonc-editing.md) extends patching to JSONC.
 
 ## Module
 
@@ -88,6 +89,24 @@ patch := jsontext.Value(`[{"op":"add","path":"/tags/-","value":"ordered"}]`)
 out, err := jsonetto.ApplyPatch(document, patch)
 // { "name": "Concertalis", "tags": ["json","ordered"] }
 ```
+
+`ApplyPatchJSONC` applies the same patches to JSONC, the commented JSON many
+editors use for configuration. Comments and trailing commas outside the edit stay:
+
+```go
+document := []byte(`{
+  "docs": "docs-mcp", // read only
+}`)
+patch := jsontext.Value(`[{"op":"add","path":"/search","value":"search-mcp"}]`)
+out, err := jsonetto.ApplyPatchJSONC(document, patch)
+// {
+//   "docs": "docs-mcp", // read only
+//   "search": "search-mcp",
+// }
+```
+
+To read a JSONC file, pass it through `StandardizeJSONC` first.
+[ADR 0003](docs/adr/0003-jsonc-editing.md) lists which comments an edit removes.
 
 Complete, output-checked examples live in [example_test.go](example_test.go) and
 run under `go test`:

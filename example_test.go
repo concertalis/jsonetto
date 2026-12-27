@@ -143,3 +143,47 @@ func ExampleApplyPatch() {
 	// Output:
 	// { "name": "Concertalis", "tags": ["json","ordered"] }
 }
+
+// ExampleApplyPatchJSONC adds an entry to a commented configuration file. The
+// comments, the trailing comma and the layout stay as they were.
+func ExampleApplyPatchJSONC() {
+	document := []byte(`{
+  // Servers the editor may start.
+  "servers": {
+    "docs": "docs-mcp", // read only
+  },
+}`)
+	patch := jsontext.Value(`[{"op":"add","path":"/servers/search","value":"search-mcp"}]`)
+
+	out, err := jsonetto.ApplyPatchJSONC(document, patch)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(string(out))
+	// Output:
+	// {
+	//   // Servers the editor may start.
+	//   "servers": {
+	//     "docs": "docs-mcp", // read only
+	//     "search": "search-mcp",
+	//   },
+	// }
+}
+
+// ExampleStandardizeJSONC reads a value from a commented document.
+func ExampleStandardizeJSONC() {
+	standard, err := jsonetto.StandardizeJSONC([]byte(`{"port": 8080, /* default */}`))
+	if err != nil {
+		panic(err)
+	}
+
+	var config struct {
+		Port int `json:"port"`
+	}
+	if err := json.Unmarshal(standard, &config); err != nil {
+		panic(err)
+	}
+	fmt.Println(config.Port)
+	// Output:
+	// 8080
+}
